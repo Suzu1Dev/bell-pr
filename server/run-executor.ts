@@ -185,10 +185,10 @@ export async function runAgent(
   /** Each CLI invocation is one call; a retried attempt is recorded as failed before the wait. */
   const recordEfficiency = (done: boolean) => {
     if (!efficiency) return;
-    run.efficiency = addEfficiency(
-      run.efficiency,
-      efficiency.finish(done),
-      role,
+    const call = efficiency.finish(done);
+    run.efficiency = addEfficiency(run.efficiency, call, role);
+    console.log(
+      `[BELL-PR] agent call run=${run.id} role=${role} ok=${done} ms=${call.durationMs} in=${call.inputTokens} out=${call.outputTokens}`,
     );
     efficiency = undefined;
   };
