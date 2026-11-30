@@ -17,6 +17,19 @@ and BELL PR follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and is released when the run publishes, is deleted or its working files
   are freed. See `docs/group-work.md#automatic-holds`.
 
+### Changed
+
+- **Faster team runs.** A teammate now runs the narrowest existing check that
+  covers its change instead of the project's full gate, runs a slow suite at
+  most once after its last code edit, and never reruns it for a comment-only
+  edit or copies the repository elsewhere to get around the rule against
+  changing `.git` metadata. The lead also keeps a fix and the test that proves
+  it in one task, so a one-line change no longer waits on a dependent teammate.
+- **Agent call timings in the journal.** The service logs one line per agent
+  invocation, with the run, role, outcome, duration and token counts, as the
+  call finishes, so a slow contribution can be diagnosed from the service
+  journal instead of from the run's saved state.
+
 ## [1.2.2] - 2026-11-13
 
 ### Fixed
